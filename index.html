@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐝 Mvumilivu Beekeeping Cooperative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6e3;
+            background-image: linear-gradient(to bottom, #fdf6e3 0%, #fff8dc 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f5c542 0%, #e6a817 100%);
+            color: #2c1810;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid #d4a017;
+        }
+
+        .page-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.3);
+        }
+
+        .page-header .subtitle {
+            font-size: 1.2em;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .header-icons {
+            font-size: 3em;
+            margin: 15px 0;
+        }
+
+        /* Layout */
+        .main-layout {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 2px solid #f5c542;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            color: #5c3a21;
+            border-bottom: 2px solid #f5c542;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .tip-box {
+            background: #fffacd;
+            border-left: 4px solid #f5c542;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95em;
+        }
+
+        .tip-box strong {
+            color: #5c3a21;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Section Headers */
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0d5c1;
+        }
+
+        .section h2 {
+            color: #5c3a21;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5c542;
+            font-size: 1.5em;
+        }
+
+        /* Table Base Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        /* All tables must have visible borders */
+        table, th, td {
+            border: 2px solid #8b7355;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        /* Header Row - Golden Yellow */
+        thead tr {
+            background-color: #f5c542 !important;
+            color: #2c1810;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer Row - Dark Brown */
+        tfoot tr {
+            background-color: #5c3a21 !important;
+            color: white;
+            font-weight: bold;
+        }
+
+        tfoot td {
+            border-color: #8b6914;
+        }
+
+        /* Status Colors */
+        .status-active {
+            background-color: #90EE90;
+            color: #006400;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+        .status-inactive {
+            background-color: #FFB6C1;
+            color: #8B0000;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+        /* Zebra Striping for Equipment Table */
+        .zebra-table tbody tr:nth-child(even) {
+            background-color: #f9f2d7;
+        }
+
+        .zebra-table tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        .zebra-table tbody tr:hover {
+            background-color: #fff3cd;
+            transition: background-color 0.3s;
+        }
+
+        /* Image Cells */
+        .img-cell {
+            text-align: center;
+            font-size: 2em;
+        }
+
+        /* Center alignment for specific columns */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        /* Title Row with Colspan */
+        .title-row {
+            background-color: #f5c542;
+            color: #2c1810;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+        }
+
+        /* Summary Chart Table */
+        .summary-chart {
+            width: 100%;
+            margin-top: 15px;
+            border: 2px solid #8b7355;
+        }
+
+        .summary-chart td, .summary-chart th {
+            padding: 8px;
+            border: 1px solid #8b7355;
+        }
+
+        .bar-cell {
+            width: 60%;
+            padding: 0 !important;
+            vertical-align: middle;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, #f5c542, #e6a817);
+            height: 25px;
+            border-radius: 0 4px 4px 0;
+            text-align: right;
+            padding-right: 8px;
+            color: #2c1810;
+            font-weight: bold;
+            font-size: 0.85em;
+            line-height: 25px;
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            background: #5c3a21;
+            color: #f5c542;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .page-header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Hive location group styling */
+        .location-group {
+            font-weight: bold;
+            background-color: #faf0e6;
+            vertical-align: middle;
+        }
+
+        /* Equipment image placeholder */
+        .equipment-img {
+            width: 50px;
+            height: 50px;
+            background: #f5c542;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <header class="page-header">
+            <div class="header-icons">🐝 🍯 🌻</div>
+            <h1>🐝 Mvumilivu Beekeeping Cooperative</h1>
+            <p class="subtitle">Sustainable Apiculture & Honey Production in Kenya</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Est. 2018 | 50 Hives | Community-Based Organization</p>
+        </header>
+
+        <div class="main-layout">
+            <div class="main-content">
+                <!-- Table 1: Hive Inventory -->
+                <section class="section">
+                    <h2>📋 Hive Inventory</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hive ID</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Image</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Mvumilivu Farm - 15 hives -->
+                            <tr>
+                                <td>MV-001</td>
+                                <td rowspan="15" class="location-group">Mvumilivu Farm<br><small>(Main Apiary)</small></td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-002</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-003</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-004</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-005</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-inactive">Inactive</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-006</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-007</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-008</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-009</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-010</td>
+                                <td>Langstroth</td>
+                                <td class="status-inactive">Inactive</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-011</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-012</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-013</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-014</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>MV-015</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+
+                            <!-- Riverbank Apiary - 20 hives -->
+                            <tr>
+                                <td>RB-016</td>
+                                <td rowspan="20" class="location-group">Riverbank Apiary<br><small>(Near Murata River)</small></td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-017</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-018</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-019</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-020</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-021</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-022</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-023</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-024</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-025</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-026</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-inactive">Inactive</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-027</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-028</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-029</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-030</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-031</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-032</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-033</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-034</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>RB-035</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+
+                            <!-- Community Garden - 15 hives -->
+                            <tr>
+                                <td>CG-036</td>
+                                <td rowspan="15" class="location-group">Community Garden<br><small>(Ndaragua)</small></td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-037</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-038</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-039</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-040</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-041</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-inactive">Inactive</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-042</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-043</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-044</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-045</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-046</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-047</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-048</td>
+                                <td>Kenya Top Bar</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-049</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                            <tr>
+                                <td>CG-050</td>
+                                <td>Langstroth</td>
+                                <td class="status-active">Active</td>
+                                <td class="img-cell">🐝</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Table 2: Monthly Honey Harvest -->
+                <section class="section">
+                    <h2>🍯 Monthly Honey Harvest Records</h2>
+                    <table>
+                        <thead>
+                            <tr class="title-row">
+                                <td colspan="4">2025 HONEY PRODUCTION</td>
+                            </tr>
+                            <tr>
+                                <th>Month</th>
+                                <th>Harvest (kg)</th>
+                                <th>Price per kg (Ksh)</th>
+                                <th>Total Value (Ksh)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>January</td>
+                                <td class="text-right">45</td>
+                                <td class="text-right">600</td>
+                                <td class="text-right">27,000</td>
+                            </tr>
+                            <tr>
+                                <td>February</td>
+                                <td class="text-right">38</td>
+                                <td class="text-right">600</td>
+                                <td class="text-right">22,800</td>
+                            </tr>
+                            <tr>
+                                <td>March</td>
+                                <td class="text-right">52</td>
+                                <td class="text-right">650</td>
+                                <td class="text-right">33,800</td>
+                            </tr>
+                            <tr>
+                                <td>April</td>
+                                <td class="text-right">78</td>
+                                <td class="text-right">650</td>
+                                <td class="text-right">50,700</td>
+                            </tr>
+                            <tr>
+                                <td>May</td>
+                                <td class="text-right">95</td>
+                                <td class="text-right">700</td>
+                                <td class="text-right">66,500</td>
+                            </tr>
+                            <tr>
+                                <td>June</td>
+                                <td class="text-right">110</td>
+                                <td class="text-right">700</td>
+                                <td class="text-right">77,000</td>
+                            </tr>
+                            <tr>
+                                <td>July</td>
+                                <td class="text-right">125</td>
+                                <td class="text-right">750</td>
+                                <td class="text-right">93,750</td>
+                            </tr>
+                            <tr>
+                                <td>August</td>
+                                <td class="text-right">140</td>
+                                <td class="text-right">750</td>
+                                <td class="text-right">105,000</td>
+                            </tr>
+                            <tr>
+                                <td>September</td>
+                                <td class="text-right">130</td>
+                                <td class="text-right">750</td>
+                                <td class="text-right">97,500</td>
+                            </tr>
+                            <tr>
+                                <td>October</td>
+                                <td class="text-right">85</td>
+                                <td class="text-right">700</td>
+                                <td class="text-right">59,500</td>
+                            </tr>
+                            <tr>
+                                <td>November</td>
+                                <td class="text-right">60</td>
+                                <td class="text-right">650</td>
+                                <td class="text-right">39,000</td>
+                            </tr>
+                            <tr>
+                                <td>December</td>
+                                <td class="text-right">42</td>
+                                <td class="text-right">650</td>
+                                <td class="text-right">27,300</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="1">Annual Total</td>
+                                <td class="text-right">1,000</td>
+                                <td class="text-right">Avg: 679</td>
+                                <td class="text-right">699,850</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </section>
+
+                <!-- Table 3: Equipment Inventory -->
+                <section class="section">
+                    <h2>🔧 Equipment Inventory</h2>
+                    <table class="zebra-table">
+                        <thead>
+                            <tr>
+                                <th>Equipment Name</th>
+                                <th>Image</th>
+                                <th>Quantity</th>
+                                <th>Unit Price (Ksh)</th>
+                                <th>Total Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Langstroth Bee Hive (Complete)</td>
+                                <td class="img-cell"><div class="equipment-img">🏠</div></td>
+                                <td class="text-center">30</td>
+                                <td class="text-right">5,000</td>
+                                <td class="text-right">150,000</td>
+                            </tr>
+                            <tr>
+                                <td>Kenya Top Bar Hive</td>
+                                <td class="img-cell"><div class="equipment-img">🏡</div></td>
+                                <td class="text-center">20</td>
+                                <td class="text-right">3,500</td>
+                                <td class="text-right">70,000</td>
+                            </tr>
+                            <tr>
+                                <td>Bee Hive Smoker (Stainless Steel)</td>
+                                <td class="img-cell"><div class="equipment-img">💨</div></td>
+                                <td class="text-center">5</td>
+                                <td class="text-right">2,500</td>
+                                <td class="text-right">12,500</td>
+                            </tr>
+                            <tr>
+                                <td>Bee Suit (Full Protection)</td>
+                                <td class="img-cell"><div class="equipment-img">🥼</div></td>
+                                <td class="text-center">8</td>
+                                <td class="text-right">3,200</td>
+                                <td class="text-right">25,600</td>
+                            </tr>
+                            <tr>
+                                <td>Bee Brush (Soft Bristle)</td>
+                                <td class="img-cell"><div class="equipment-img">🖌️</div></td>
+                                <td class="text-center">10</td>
+                                <td class="text-right">550</td>
+                                <td class="text-right">5,500</td>
+                            </tr>
+                            <tr>
+                                <td>Hive Tool (Multi-purpose)</td>
+                                <td class="img-cell"><div class="equipment-img">🔨</div></td>
+                                <td class="text-center">12</td>
+                                <td class="text-right">500</td>
+                                <td class="text-right">6,000</td>
+                            </tr>
+                            <tr>
+                                <td>Honey Extractor (Manual, 2-Frame)</td>
+                                <td class="img-cell"><div class="equipment-img">⚙️</div></td>
+                                <td class="text-center">2</td>
+                                <td class="text-right">40,000</td>
+                                <td class="text-right">80,000</td>
+                            </tr>
+                            <tr>
+                                <td>Honey Harvesting Kit</td>
+                                <td class="img-cell"><div class="equipment-img">🪣</div></td>
+                                <td class="text-center">4</td>
+                                <td class="text-right">3,500</td>
+                                <td class="text-right">14,000</td>
+                            </tr>
+                            <tr>
+                                <td>Queen Bee Marker Pen</td>
+                                <td class="img-cell"><div class="equipment-img">🖊️</div></td>
+                                <td class="text-center">6</td>
+                                <td class="text-right">650</td>
+                                <td class="text-right">3,900</td>
+                            </tr>
+                            <tr>
+                                <td>Wax Sheet (Foundation)</td>
+                                <td class="img-cell"><div class="equipment-img">📄</div></td>
+                                <td class="text-center">50</td>
+                                <td class="text-right">180</td>
+                                <td class="text-right">9,000</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2">Grand Total</td>
+                                <td class="text-center">-</td>
+                                <td class="text-right">-</td>
+                                <td class="text-right">376,500</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>💡 Beekeeping Tips of the Day</h3>
+                
+                <div class="tip-box">
+                    <strong>🌿 Habitat Conservation</strong>
+                    Protect natural vegetation along riverbanks. Bees thrive in areas with diverse indigenous trees and minimal pesticide use. Maintain a 10-meter buffer zone around your apiary.
+                </div>
+
+                <div class="tip-box">
+                    <strong>🔥 Smoker Technique</strong>
+                    Use cool, white smoke — never hot smoke. Puff gently at the hive entrance and under the lid 2 minutes before inspection. This triggers bees' survival instinct to fill up on honey, making them calmer.
+                </div>
+
+                <div class="tip-box">
+                    <strong>🍯 Harvest Timing</strong>
+                    Harvest honey only when 80% of the comb is capped. Uncapped honey has high moisture content (above 20%) and will ferment. Use a refractometer if available.
+                </div>
+
+                <div class="tip-box">
+                    <strong>🐝 Queen Marking</strong>
+                    Mark your queen with the international color code: White (years ending 1/6), Yellow (2/7), Red (3/8), Green (4/9), Blue (5/0). This helps track her age and prevents swarming.
+                </div>
+
+                <h3 style="margin-top: 25px;">📊 2025 Production Summary</h3>
+                <table class="summary-chart">
+                    <thead>
+                        <tr style="background: #f5c542; color: #2c1810;">
+                            <th>Quarter</th>
+                            <th>kg</th>
+                            <th>Visual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Q1 (Jan-Mar)</td>
+                            <td class="text-right">135</td>
+                            <td class="bar-cell">
+                                <div class="bar-fill" style="width: 27%;">13.5%</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Q2 (Apr-Jun)</td>
+                            <td class="text-right">283</td>
+                            <td class="bar-cell">
+                                <div class="bar-fill" style="width: 56%;">28.3%</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Q3 (Jul-Sep)</td>
+                            <td class="text-right">395</td>
+                            <td class="bar-cell">
+                                <div class="bar-fill" style="width: 79%;">39.5%</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Q4 (Oct-Dec)</td>
+                            <td class="text-right">187</td>
+                            <td class="bar-cell">
+                                <div class="bar-fill" style="width: 37%;">18.7%</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="background: #5c3a21; color: white; font-weight: bold;">
+                            <td>Total</td>
+                            <td class="text-right">1,000</td>
+                            <td class="text-center">100%</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div style="margin-top: 20px; text-align: center; padding: 15px; background: #fffacd; border-radius: 8px; border: 1px solid #f5c542;">
+                    <div style="font-size: 3em;">🏆</div>
+                    <strong style="color: #5c3a21;">Peak Season: Q3</strong><br>
+                    <small>July - September</small><br>
+                    <small style="color: #666;">Best harvest during dry season when flora is abundant</small>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Page Footer -->
+        <footer class="page-footer">
+            <p>🐝 Mvumilivu Beekeeping Cooperative | Ndaragua, Nyandarua County, Kenya</p>
+            <p style="margin-top: 5px; font-size: 0.85em;">"Protecting pollinators, empowering communities, producing pure honey"</p>
+            <p style="margin-top: 10px; opacity: 0.8;">© 2025 All Rights Reserved | Contact: mvumilivu.bees@example.co.ke</p>
+        </footer>
+    </div>
+</body>
+</html>
